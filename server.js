@@ -77,5 +77,13 @@ app.post("/api/login-key", async (req, res) => {
   }
 });
 
+const APP_ENABLED = true;
+
+app.get("/api/app-status", (_req, res) => {
+  return res.json({
+    enabled: APP_ENABLED
+  });
+});
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`Servidor corriendo en puerto ${PORT}`));
