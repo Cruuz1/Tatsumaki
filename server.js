@@ -14,17 +14,15 @@ app.get("/", (_req, res) => {
 });
 
 app.post("/api/login-key", async (req, res) => {
-
   // 1. Recibimos la key y el hwid que envía la app Android
   const key = (req.body.licenseKey || "").trim();
-  const hwid = (req.body.hwid || "").trim();
+  const hwid = (req.body.hwid || "").trim(); 
 
   if (!key) {
     return res.json({ success: false, message: "Falta la clave de licencia" });
   }
 
   try {
-
     // Paso 1: INIT con KeyAuth
     const initBody = qs.stringify({
       type: "init",
@@ -34,14 +32,10 @@ app.post("/api/login-key", async (req, res) => {
       hash: "backend"
     });
 
-    const initResp = await axios.post(
-      "https://keyauth.win/api/1.2/",
-      initBody,
-      {
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        timeout: 15000
-      }
-    );
+    const initResp = await axios.post("https://keyauth.win/api/1.2/", initBody, {
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      timeout: 15000
+    });
 
     if (!initResp.data || !initResp.data.success || !initResp.data.sessionid) {
       return res.json({
@@ -63,14 +57,10 @@ app.post("/api/login-key", async (req, res) => {
       ownerid: OWNER_ID
     });
 
-    const licenseResp = await axios.post(
-      "https://keyauth.win/api/1.2/",
-      licenseBody,
-      {
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        timeout: 15000
-      }
-    );
+    const licenseResp = await axios.post("https://keyauth.win/api/1.2/", licenseBody, {
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      timeout: 15000
+    });
 
     // Devolvemos la respuesta final a la app
     return res.json({
@@ -80,17 +70,12 @@ app.post("/api/login-key", async (req, res) => {
     });
 
   } catch (e) {
-    return res.json({
-      success: false,
-      message: "Error en el servidor: " + e.message
+    return res.json({ 
+      success: false, 
+      message: "Error en el servidor: " + e.message 
     });
   }
-
 });
 
 const PORT = process.env.PORT || 3000;
-
-app.listen(
-  PORT,
-  () => console.log(Servidor corriendo en puerto ${PORT})
-);
+app.listen(PORT, () => console.log(`Servidor corriendo en puerto ${PORT}`));
