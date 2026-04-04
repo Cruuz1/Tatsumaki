@@ -77,7 +77,7 @@ app.post("/api/login-key", async (req, res) => {
   }
 });
 
-const APP_ENABLED = true;
+const APP_ENABLED = false;
 
 app.get("/api/app-status", (_req, res) => {
   return res.json({
